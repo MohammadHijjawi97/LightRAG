@@ -122,8 +122,9 @@ async def test_spellings_cut_to_one_key_still_share_it(parse):
             "남녀고용평등과 일·가정 양립 지원에 관한 법률",
         ),
         (['"삼성"전자', "삼성전자", "“삼성”전자"], "삼성전자"),
+        (["《三体》", "《三体》”", "“《三体》"], "三体"),
     ],
-    ids=["quotes", "middle_dots", "hangul_quotes"],
+    ids=["quotes", "middle_dots", "hangul_quotes", "exposed_outer_quotes"],
 )
 async def test_a_name_within_the_cap_still_gets_the_final_passes(
     parse, spellings, name
